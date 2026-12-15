@@ -69,3 +69,5 @@ jobs:
             build/RecMuter_artefacts/Release/VST3
             build/RecMuter_artefacts/Release/AU
           if-no-files-found: error
+          # 古いビルドで Artifacts の容量を圧迫しないよう、30 日で自動削除する
+          retention-days: 30
