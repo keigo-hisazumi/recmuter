@@ -99,6 +99,7 @@ Tests/
 Web への公開や自動リリースはありません。配布は次の方法で行います。
 
 - PR と `main` への push ごとに `.github/workflows/plugin-build.yml` が macOS / Windows / Linux でビルドと単体テストを実行し、macOS・Windows の AAX / VST3（/ AU）を Artifacts（`RecMuter-macOS` / `RecMuter-Windows`）としてアップロードします（未署名）
+- GitHub 側の Mac 不足で macOS のビルドが始まらずに失敗したときは、`.github/workflows/mac-runner-retry.yml` が 5 分・15 分・30 分の間隔で最大 3 回まで自動でやり直します（ビルドの失敗や取り消しはやり直しません。3 回やり直しても始まらなければ「Mac Runner Retry」が失敗になります）
 - `main` への push ごとに `.github/workflows/release-drafter.yml` が GitHub Releases のリリースノートの下書きを更新します（ビルド成果物は添付されません）
 - 製品版 Pro Tools で使う場合は、上記の成果物またはローカルのビルド結果を PACE で署名してから [Pro Tools への導入](#pro-tools-への導入) の手順でインストールします
 
